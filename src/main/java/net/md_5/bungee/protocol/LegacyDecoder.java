@@ -1,0 +1,31 @@
+package net.md_5.bungee.protocol;
+
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.handler.codec.ByteToMessageDecoder;
+import java.util.List;
+import net.md_5.bungee.protocol.packet.LegacyHandshake;
+import net.md_5.bungee.protocol.packet.LegacyPing;
+
+public class LegacyDecoder extends ByteToMessageDecoder {
+   protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) throws Exception {
+      if (!ctx.channel().isActive()) {
+         in.skipBytes(in.readableBytes());
+      } else if (in.isReadable()) {
+         in.markReaderIndex();
+         short packetID = in.readUnsignedByte();
+         if (packetID != 254) {
+            if (packetID == 2 && in.isReadable()) {
+               in.skipBytes(in.readableBytes());
+               out.add(new PacketWrapper(new LegacyHandshake(), Unpooled.EMPTY_BUFFER, Protocol.STATUS));
+            } else {
+               in.resetReaderIndex();
+               ctx.pipeline().remove(this);
+            }
+         } else {
+            out.add(new PacketWrapper(new LegacyPing(in.isReadable() && in.readUnsignedByte() == 1), Unpooled.EMPTY_BUFFER, Protocol.STATUS));
+         }
+      }
+   }
+}

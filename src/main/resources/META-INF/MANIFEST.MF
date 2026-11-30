@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.5.1
+Java-Version: 11
+Build-Jdk-Spec: 21
+Enable-Native-Access: ALL-UNNAMED
+Implementation-Version: git:Waterfall-Bootstrap:26.1-R0.1-SNAPSHOT:ba067
+ 2f:unknown
+Main-Class: net.md_5.bungee.Bootstrap
+Multi-Release: true
+Specification-Version: 20261122
+

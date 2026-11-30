@@ -1,0 +1,1 @@
+[{"name":"io.github.waterfallmc.waterfall.console.HexFormattingConverter","methods":[{"name":"newInstance","parameterTypes":["org.apache.logging.log4j.core.config.Configuration","java.lang.String[]"]}],"fields":[]}]

@@ -1,0 +1,24 @@
+/target/
+/analysis/
+/tests/
+/.idea/*
+!/.idea/misc.xml
+!/.idea/encodings.xml
+/.run/*
+!/.run/FlameCord Package.run.xml
+/*.jar
+*.iml
+/logs/
+/plugins/
+/modules/
+/whitelist/
+/out/
+/*.yml
+/*.log
+/.env
+/.env.*
+/.agents/
+/.codex/
+/.opencode/
+/.serena/
+/AGENTS.md
